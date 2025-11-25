@@ -42,8 +42,27 @@ export default function RootLayout() {
           <Stack.Screen name="index" />
           <Stack.Screen name="(auth)" />
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="chat/[id]" />
-          <Stack.Screen name="profile/[id]" />
+          <Stack.Screen
+            name="chat/[id]"
+            options={{
+              headerShown: true,
+              headerStyle: {
+                backgroundColor: '#ffffff',
+              },
+              headerTintColor: '#111827',
+            }}
+          />
+          <Stack.Screen
+            name="profile/[id]"
+            options={{
+              headerShown: true,
+              title: 'Profile',
+              headerStyle: {
+                backgroundColor: '#ffffff',
+              },
+              headerTintColor: '#111827',
+            }}
+          />
         </Stack>
       </PaperProvider>
     </QueryClientProvider>

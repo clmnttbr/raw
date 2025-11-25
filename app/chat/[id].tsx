@@ -1,8 +1,9 @@
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, Stack } from 'expo-router';
 import { View, StyleSheet, FlatList } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useAuth } from '../../lib/hooks/useAuth';
 import { useMessages } from '../../lib/hooks/useChat';
+import { useConversation } from '../../lib/hooks/useConversation';
 import { MessageBubble } from '../../components/chat/MessageBubble';
 import { ChatInput } from '../../components/chat/ChatInput';
 import { useEffect, useRef } from 'react';
@@ -10,6 +11,7 @@ import { useEffect, useRef } from 'react';
 export default function ChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { user } = useAuth();
+  const { otherUser } = useConversation(id);
   const { messages, isLoading, sendMessage, isSending } = useMessages(id);
   const flatListRef = useRef<FlatList>(null);
 

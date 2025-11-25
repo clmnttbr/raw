@@ -35,7 +35,12 @@ export function useAuth() {
         .select('*')
         .eq('id', session.user.id)
         .single();
-      if (error) return null;
+      if (error) {
+        // Profile doesn't exist yet (new user)
+        if (error.code === 'PGRST116') return null;
+        console.error('Error fetching profile:', error);
+        return null;
+      }
       return data as Profile;
     },
     enabled: !!session?.user,
