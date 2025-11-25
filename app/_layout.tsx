@@ -42,16 +42,7 @@ export default function RootLayout() {
           <Stack.Screen name="index" />
           <Stack.Screen name="(auth)" />
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen
-            name="chat/[id]"
-            options={{
-              headerShown: true,
-              headerStyle: {
-                backgroundColor: '#ffffff',
-              },
-              headerTintColor: '#111827',
-            }}
-          />
+          <Stack.Screen name="chat" />
           <Stack.Screen
             name="profile/[id]"
             options={{

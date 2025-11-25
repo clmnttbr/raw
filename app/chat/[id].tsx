@@ -1,4 +1,4 @@
-import { useLocalSearchParams, Stack } from 'expo-router';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
 import { View, StyleSheet, FlatList } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useAuth } from '../../lib/hooks/useAuth';
@@ -14,6 +14,15 @@ export default function ChatScreen() {
   const { otherUser } = useConversation(id);
   const { messages, isLoading, sendMessage, isSending } = useMessages(id);
   const flatListRef = useRef<FlatList>(null);
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    if (otherUser) {
+      navigation.setOptions({
+        title: otherUser.display_name,
+      });
+    }
+  }, [otherUser, navigation]);
 
   useEffect(() => {
     // Scroll to bottom when new messages arrive
